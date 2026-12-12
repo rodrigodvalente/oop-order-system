@@ -19,6 +19,11 @@ public class OrderItem
         init { _quantity = ValidateQuantity(value); }
     }
 
+    public override string ToString()
+    {
+        return $"{Product.Name}, ${Product.Price}, Quantity: {Quantity}, Subtotal: ${SubTotal()}";
+    }
+
     public decimal SubTotal()
     {
         return Product.Price * _quantity;
