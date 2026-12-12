@@ -21,7 +21,7 @@ public class OrderItem
 
     public override string ToString()
     {
-        return $"{Product.Name}, ${Product.Price}, Quantity: {Quantity}, Subtotal: ${SubTotal()}";
+        return $"{Product.Name}, ${Product.Price:F2}, Quantity: {Quantity}, Subtotal: ${SubTotal()}";
     }
 
     public decimal SubTotal()
