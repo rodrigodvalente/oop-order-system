@@ -30,7 +30,7 @@ public class Client
     public DateTime BirthDate
     {
         get { return _birthDate; }
-        set { _birthDate = ValidateBirthDate(value); }
+        init { _birthDate = ValidateBirthDate(value); }
     }
 
     public override string ToString()
