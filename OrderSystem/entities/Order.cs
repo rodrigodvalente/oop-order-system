@@ -21,7 +21,7 @@ public class Order
     {
         StringBuilder sb = new StringBuilder();
         sb.AppendLine("ORDER SUMMARY:");
-        sb.AppendLine($"Order moment: {Moment.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")}");
+        sb.AppendLine($"Order moment: {ShowLocalTime()}");
         sb.AppendLine($"Order status: {Status}");
         sb.AppendLine(_client.ToString());
         sb.AppendLine("Order Items: ");
@@ -53,5 +53,11 @@ public class Order
         }
 
         return total;
+    }
+
+    public string ShowLocalTime()
+    {
+        TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo");
+        return TimeZoneInfo.ConvertTime(Moment, zone).ToString("dd/MM/yyyy HH:mm:ss");
     }
 }

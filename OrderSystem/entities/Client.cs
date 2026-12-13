@@ -35,7 +35,7 @@ public class Client
 
     public override string ToString()
     {
-        return $"Client: {_name} ({_birthDate.ToShortDateString()}) - {_email}";
+        return $"Client: {_name} ({_birthDate.ToString("dd/MM/yyyy")}) - {_email}";
     }
 
     private string ValidateName(string name)
